@@ -1,0 +1,17 @@
+# Netlify Configuration for College Connect (Client)
+# Deploys the React/Vite frontend as a static site.
+
+[build]
+  base = "client"
+  command = "npm run build"
+  publish = "dist"
+
+# Environment variables (set your backend URL in Netlify dashboard)
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA routing — redirect all paths to index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

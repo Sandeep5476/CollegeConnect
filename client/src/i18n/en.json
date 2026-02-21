@@ -1,0 +1,83 @@
+{
+    "nav": {
+        "home": "Home",
+        "colleges": "Colleges",
+        "login": "Login",
+        "register": "Register",
+        "profile": "Profile",
+        "admin": "Admin Panel",
+        "logout": "Logout"
+    },
+    "home": {
+        "hero_title": "Find Your Perfect College",
+        "hero_subtitle": "Get authentic reviews and real insights from current students. Make confident academic decisions with transparent, student-driven guidance.",
+        "search_placeholder": "Search colleges by name, city, or course...",
+        "search_btn": "Search",
+        "featured_title": "Featured Colleges",
+        "cta_title": "Are You a Current Student?",
+        "cta_subtitle": "Share your experience and help aspirants make informed decisions. Get verified and start reviewing.",
+        "cta_btn": "Get Verified",
+        "stats_colleges": "Colleges Listed",
+        "stats_reviews": "Verified Reviews",
+        "stats_students": "Active Students"
+    },
+    "colleges": {
+        "title": "Explore Colleges",
+        "filter_city": "Filter by City",
+        "filter_type": "College Type",
+        "filter_course": "Course Name",
+        "filter_rating": "Min Rating",
+        "no_results": "No colleges found. Try different filters.",
+        "view_details": "View Details",
+        "courses": "Courses Offered",
+        "fee_range": "Fee Range",
+        "facilities": "Facilities",
+        "reviews_tab": "Reviews",
+        "qa_tab": "Q&A",
+        "write_review": "Write a Review",
+        "ask_question": "Ask a Question"
+    },
+    "auth": {
+        "login_title": "Welcome Back",
+        "login_subtitle": "Sign in to your account",
+        "register_title": "Create Account",
+        "register_subtitle": "Join College Connect today",
+        "email": "Email Address",
+        "password": "Password",
+        "name": "Full Name",
+        "role": "I am a...",
+        "role_aspirant": "Aspirant (Looking for colleges)",
+        "role_student": "Current College Student",
+        "submit_login": "Sign In",
+        "submit_register": "Create Account",
+        "switch_to_register": "Don't have an account? Register",
+        "switch_to_login": "Already have an account? Login"
+    },
+    "review": {
+        "infrastructure": "Infrastructure",
+        "placement": "Placements",
+        "faculty": "Faculty",
+        "hostel": "Hostel",
+        "extracurricular": "Extracurricular",
+        "title": "Review Title",
+        "comment": "Your Experience",
+        "pros": "Pros",
+        "cons": "Cons",
+        "submit": "Submit Review",
+        "pending": "Pending approval by admin"
+    },
+    "qa": {
+        "question_title": "Question Title",
+        "question_body": "Describe your question...",
+        "answer_placeholder": "Write your answer...",
+        "submit_question": "Post Question",
+        "submit_answer": "Post Answer",
+        "no_answers": "No answers yet. Be the first to answer!"
+    },
+    "common": {
+        "loading": "Loading...",
+        "error": "Something went wrong",
+        "success": "Success!",
+        "all": "All"
+    }
+}

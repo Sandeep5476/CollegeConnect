@@ -1,0 +1,45 @@
+#!/usr/bin/env node
+
+/**
+ * College Connect - Production Server Entry Point
+ * 
+ * Standard Node.js bin/www file for deployment.
+ * Sets up production environment and delegates to the existing server.js.
+ */
+
+const path = require('path');
+
+// Set production environment
+process.env.NODE_ENV = process.env.NODE_ENV || 'production';
+
+// Load environment variables from server/.env
+require('dotenv').config({ path: path.join(__dirname, '..', 'server', '.env') });
+
+// Graceful shutdown handler
+function gracefulShutdown(signal) {
+    console.log(`\n⚡ ${signal} received. Shutting down gracefully...`);
+    setTimeout(() => {
+        console.error('⚠️  Forcing shutdown after timeout.');
+        process.exit(1);
+    }, 10000);
+}
+
+process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+process.on('SIGINT', () => gracefulShutdown('SIGINT'));
+
+// Uncaught exception handler
+process.on('uncaughtException', (err) => {
+    console.error('❌ Uncaught Exception:', err.message);
+    console.error(err.stack);
+    process.exit(1);
+});
+
+process.on('unhandledRejection', (reason) => {
+    console.error('❌ Unhandled Rejection:', reason);
+    process.exit(1);
+});
+
+// Start the server (server.js handles its own listen)
+console.log('🔧 Environment:', process.env.NODE_ENV);
+console.log('🔧 Loading server...');
+require(path.join(__dirname, '..', 'server', 'src', 'server'));

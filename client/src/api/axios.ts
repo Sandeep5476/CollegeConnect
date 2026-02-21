@@ -1,0 +1,30 @@
+import axios from 'axios';
+
+const api = axios.create({
+    baseURL: import.meta.env.VITE_API_URL || '/api',
+    headers: { 'Content-Type': 'application/json' },
+});
+
+// Attach JWT token to all requests if available
+api.interceptors.request.use((config) => {
+    const token = localStorage.getItem('cc_token');
+    if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+});
+
+// Handle response errors globally
+api.interceptors.response.use(
+    (res) => res,
+    (err) => {
+        if (err.response?.status === 401) {
+            localStorage.removeItem('cc_token');
+            localStorage.removeItem('cc_user');
+            window.location.href = '/login';
+        }
+        return Promise.reject(err);
+    }
+);
+
+export default api;
